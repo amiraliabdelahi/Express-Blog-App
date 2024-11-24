@@ -1,0 +1,13 @@
+{
+  "version": "7",
+  "dialect": "mysql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "5",
+      "when": 1730492500009,
+      "tag": "0000_vengeful_human_torch",
+      "breakpoints": true
+    }
+  ]
+}
