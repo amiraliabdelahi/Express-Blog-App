@@ -11,14 +11,13 @@ export const lucia = new Lucia(adapter, {
 			secure: process.env.NODE_ENV === "production"
 		}
    },
-      getUserAttributes: (attributes) => {
-         return {
-            username: attributes.username,
+   getUserAttributes: (attributes) => {
+      return {
+         username: attributes.username,
          email: attributes.email
-         };
-      }
-});
-
+      };
+   }
+}); 
 declare module "lucia" {
 	interface Register {
 		Lucia: typeof lucia;

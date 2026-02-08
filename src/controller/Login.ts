@@ -11,12 +11,6 @@ const loginSchema = z.object({
     email: z.string().email(),
     password: z.string()
   })
-loginRouter.get("/login", async (c) => {
-    const session = c.get("session");
-	if (session) {
-		return c.redirect("/");
-	}
-})
 loginRouter.post("/login",async (c) => {
     const validatedFileds = loginSchema.safeParse(await c.req.json())
 

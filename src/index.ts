@@ -1,19 +1,17 @@
 import { Hono } from "hono";
 import { cors } from "hono/cors";
 import { lucia } from "../lib/auth";
-import {
-  createBlog,
-  deleteBlog,
-  getBlogs,
-  updateBlog,
-} from "./controller/Blog";
 import type { Context } from "../lib/context";
 import { loginRouter } from "./controller/Login";
 import { logoutRouter } from "./controller/Logout";
 import { signupRouter } from "./controller/Signup";
+import { getArticleFn } from "./controller/getArticle";
+import { deleteArticleFn } from "./controller/deleteArticle";
+import { createArticleFn } from "./controller/createArticle";
+import { updateArticleFn } from "./controller/updateArticle";
 
 const app = new Hono<Context>();
-app.use(cors());
+app.use(cors({ origin: "http://localhost:5173", credentials: true }));
 
 // app.use("*", async (c, next) => {
 //   if (c.req.method === "GET") {
@@ -51,15 +49,14 @@ app.use("*", async (c, next) => {
   c.set("user", user);
   return next();
 });
-app.get("/",(c) => {
-  return c.text("Hello Hono!");
-})
-app.get("/articles", getBlogs);
-app.delete("/articles/:id", deleteBlog);
-app.post("/buildarticle", createBlog);
-app.put("/editarticle/:id", updateBlog);
-app
-  .route("/",loginRouter)
-  .route("/",logoutRouter)
-  .route("/",signupRouter)
+app.get("/", (c) => {
+  const user = c.get("user");
+  if (user) return c.json(user);
+  return c.text("Error!!!", 403);
+});
+app.get("/articles", getArticleFn);
+app.delete("/articles/:id", deleteArticleFn);
+app.post("/buildArticle", createArticleFn);
+app.put("/editArticle/:id", updateArticleFn);
+app.route("/", loginRouter).route("/", logoutRouter).route("/", signupRouter);
 export default app;
